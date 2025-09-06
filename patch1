@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NextLevel IT — Consultoria em Tecnologia</title>
+  <meta name="description" content="Consultoria em TI: plataforma de hardware, plataforma de SO, perfil profissional, treinamento e estimativa de custos do projeto." />
+
+  <!-- ===== Verificação de domínio ===== -->
+  <!-- Domain Verification Code: 21914844 -->
+  <meta name="domain-verification" content="21914844" />
+  <meta name="site-verification" content="21914844" />
+  <!-- (Se o provedor exigir um nome específico, altere para, por exemplo,
+       <meta name='google-site-verification' content='21914844' />) -->
+
+  <style>
+    :root {
+      --bg: #0b1020;
+      --muted: #11162b;
+      --card: #0f1530;
+      --text: #e6ecff;
+      --text-dim: #a8b0c9;
+      --brand: #6aa6ff; /* azul */
+      --brand-2: #8b5cf6; /* roxo */
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+
+    /* Reset básico e tipografia */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--text);
+      background: radial-gradient(1200px 600px at 10% -10%, rgba(107, 114, 128, .25), transparent 60%), var(--bg);
+      line-height: 1.6;
+    }
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    img { max-width: 100%; display: block; }
+    h1, h2, h3 { line-height: 1.2; margin: 0 0 .75rem; }
+    h1 { font-size: clamp(2rem, 5vw, 3rem); }
+    h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
+    p { margin: 0 0 1rem; color: var(--text-dim); }
+
+    /* Layout */
+    .container { width: min(1120px, 92%); margin: 0 auto; }
+    header { position: sticky; top: 0; backdrop-filter: blur(8px); background: rgba(11,16,32,.6); border-bottom: 1px solid #1f2747; z-index: 40; }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: .75rem 0; }
+    .brand { display: inline-flex; align-items: center; gap: .6rem; font-weight: 700; letter-spacing: .2px; }
+    .brand svg { width: 28px; height: 28px; }
+    .nav-links { display: flex; gap: 1rem; align-items: center; }
+    .nav-links a { padding: .5rem .75rem; border-radius: 10px; }
+    .nav-links a:hover { background: #121a38; }
+
+    .menu-btn { display: none; background: transparent; border: 1px solid #2a355f; color: var(--text); padding: .5rem .75rem; border-radius: 10px; }
+
+    .hero { padding: 5rem 0 3rem; position: relative; overflow: clip; }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 2rem; align-items: center; }
+    .badge { display: inline-flex; align-items: center; gap: .5rem; padding: .25rem .6rem; border: 1px solid #2a355f; border-radius: 999px; color: var(--text-dim); font-size: .9rem; }
+    .gradient { background: linear-gradient(135deg, var(--brand), var(--brand-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .cta { display: inline-flex; gap: .75rem; align-items: center; background: linear-gradient(135deg, var(--brand), var(--brand-2)); color: white; border: 0; padding: .9rem 1.1rem; border-radius: 14px; box-shadow: var(--shadow); font-weight: 600; }
+    .cta:hover { filter: brightness(1.05); cursor: pointer; }
+    .subcta { display: inline-flex; gap: .5rem; align-items: center; padding: .9rem 1.1rem; border-radius: 14px; border: 1px solid #2a355f; background: #0e1532; color: var(--text); }
+
+    .card-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    .card { background: linear-gradient(180deg, rgba(21,31,74,.85), rgba(13,18,47,.85)); border: 1px solid #202a4d; border-radius: var(--radius); padding: 1.1rem; box-shadow: var(--shadow); }
+    .card h3 { margin-bottom: .4rem; }
+
+    .section { padding: 3.5rem 0; }
+
+    .process { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; counter-reset: step; }
+    .step { background: var(--card); border: 1px solid #1f2747; border-radius: var(--radius); padding: 1rem; position: relative; }
+    .step::before { counter-increment: step; content: counter(step); position: absolute; inset: -12px auto auto -12px; background: linear-gradient(135deg, var(--brand), var(--brand-2)); color: white; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 999px; box-shadow: var(--shadow); font-weight: 700; }
+
+    .pricing { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    .price-card { background: var(--card); border: 1px solid #1f2747; border-radius: var(--radius); padding: 1.25rem; box-shadow: var(--shadow); }
+    .price { font-size: 1.6rem; font-weight: 800; color: var(--text); }
+    .pill { font-size: .8rem; color: var(--text-dim); border: 1px dashed #2a355f; padding: .2rem .5rem; border-radius: 999px; }
+    ul.clean { list-style: none; padding: 0; margin: .5rem 0 0; }
+    ul.clean li { padding: .3rem 0; display: flex; gap: .5rem; align-items: start; }
+
+    .about { display: grid; grid-template-columns: 1.1fr .9fr; gap: 2rem; align-items: center; }
+    .about .box { background: var(--card); border: 1px solid #1f2747; border-radius: var(--radius); padding: 1rem; box-shadow: var(--shadow); }
+
+    .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    form { display: grid; gap: .75rem; }
+    input, textarea { background: #0b1333; border: 1px solid #2a355f; border-radius: 12px; color: var(--text); padding: .75rem .9rem; }
+    textarea { min-height: 120px; resize: vertical; }
+    button[type="submit"] { background: linear-gradient(135deg, var(--brand), var(--brand-2)); color: white; border: 0; padding: .9rem 1.1rem; border-radius: 14px; box-shadow: var(--shadow); font-weight: 600; }
+
+    footer { padding: 2rem 0; border-top: 1px solid #1f2747; color: var(--text-dim); }
+
+    .wave { position: absolute; inset: auto 0 -1px 0; height: 160px; background: linear-gradient(180deg, rgba(106,166,255,.15), transparent 60%); filter: blur(20px); }
+
+    /* Responsividade */
+    @media (max-width: 960px) {
+      .hero-grid, .about, .contact { grid-template-columns: 1fr; }
+      .card-grid { grid-template-columns: repeat(2, 1fr); }
+      .process { grid-template-columns: repeat(2, 1fr); }
+      .pricing { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 700px) {
+      .nav-links { display: none; }
+      .menu-btn { display: inline-flex; }
+      .card-grid { grid-template-columns: 1fr; }
+      .process { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Código de verificação presente também no corpo para rastreadores mais simples: 21914844 -->
+  <span id="verification-code" data-code="21914844" hidden>21914844</span>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="Página inicial NextLevel IT">
+        <!-- Logotipo simples em SVG -->
+        <svg viewBox="0 0 64 64" aria-hidden="true" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#6aa6ff"/>
+              <stop offset="1" stop-color="#8b5cf6"/>
+            </linearGradient>
+          </defs>
+          <rect x="4" y="4" width="56" height="56" rx="14" stroke="url(#g)" stroke-width="4"/>
+          <path d="M18 40 L30 20 L34 28 L42 20 L46 40" stroke="url(#g)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>NextLevel IT</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegação primária">
+        <a href="#servicos">Serviços</a>
+        <a href="#processo">Processo</a>
+        <a href="#planos">Planos</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#contato" class="subcta">Contato</a>
+      </nav>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu">Menu</button>
+    </div>
+  </header>
+
+  <div id="mobileMenu" hidden>
+    <div class="container" style="padding: .5rem 0 1rem;">
+      <nav class="card" style="padding: .5rem;" aria-label="Menu mobile">
+        <a href="#servicos">Serviços</a> ·
+        <a href="#processo">Processo</a> ·
+        <a href="#planos">Planos</a> ·
+        <a href="#sobre">Sobre</a> ·
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </div>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">Consultoria estratégica • Infra • Pessoas • Custos</span>
+          <h1>Leve sua TI ao <span class="gradient">próximo nível</span>.</h1>
+          <p>Da indicação de <strong>plataforma de hardware</strong> e <strong>SO</strong> ao desenho do <strong>perfil profissional</strong>, <strong>treinamentos</strong> e <strong>estimativa completa de custos</strong>. Projetamos e implementamos sua TI com eficiência e previsibilidade.</p>
+          <div style="display:flex; gap:.75rem; margin-top:1rem;">
+            <a class="cta" href="#contato">Solicitar proposta</a>
+            <a class="subcta" href="#servicos">Ver serviços</a>
+          </div>
+        </div>
+        <div>
+          <div class="card" aria-hidden="true" style="padding:1rem;">
+            <img alt="Ilustração de arquitetura de TI com nós conectados" src="data:image/svg+xml;utf8,<?xml version='1.0' encoding='UTF-8'?><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 520'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop stop-color='%236aa6ff'/><stop offset='1' stop-color='%238b5cf6'/></linearGradient></defs><rect x='0' y='0' width='800' height='520' fill='%230f1530'/><g stroke='url(%23g)' stroke-width='3' fill='none' opacity='0.9'><circle cx='120' cy='120' r='36'/><circle cx='300' cy='180' r='32'/><circle cx='520' cy='120' r='40'/><circle cx='660' cy='260' r='34'/><circle cx='420' cy='320' r='38'/><circle cx='180' cy='360' r='28'/><path d='M156 120 L268 176 M332 176 L480 128 M540 140 L640 240 M612 264 L460 320 M392 320 L200 360'/></g><g fill='%23a8b0c9' font-size='22' font-family='Arial, Helvetica, sans-serif' opacity='0.9'><text x='96' y='120' text-anchor='end'>Firewall</text><text x='300' y='176' text-anchor='middle'>Servidores</text><text x='520' y='116' text-anchor='middle'>Cloud</text><text x='660' y='256' text-anchor='middle'>Backups</text><text x='420' y='316' text-anchor='middle'>Rede</text><text x='180' y='356' text-anchor='middle'>Suporte</text></g></svg>" />
+          </div>
+        </div>
+      </div>
+      <div class="wave"></div>
+    </section>
+
+    <section id="servicos" class="section">
+      <div class="container">
+        <h2>O que fazemos</h2>
+        <p>Consultoria ponta a ponta para montar, ampliar ou otimizar sua área de TI.</p>
+        <div class="card-grid" role="list">
+          <article class="card" role="listitem">
+            <h3>Plataforma de Hardware</h3>
+            <p>Dimensionamento de servidores, desktops e notebooks, rede, storages e segurança, com foco em custo total de propriedade (TCO).</p>
+          </article>
+          <article class="card" role="listitem">
+            <h3>Plataforma de SO &amp; Software</h3>
+            <p>Windows, Linux, virtualização, cloud híbrida, licenciamento e ferramentas colaborativas sob medida.</p>
+          </article>
+          <article class="card" role="listitem">
+            <h3>Perfil Profissional &amp; Time</h3>
+            <p>Desenho de cargos, trilhas de competências, vagas e rituais operacionais (SLA/OKR).</p>
+          </article>
+          <article class="card" role="listitem">
+            <h3>Treinamentos</h3>
+            <p>Capacitações práticas para adoção de ferramentas, segurança, governança e cultura ágil.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="processo" class="section">
+      <div class="container">
+        <h2>Como trabalhamos</h2>
+        <div class="process">
+          <div class="step">
+            <h3>Descoberta</h3>
+            <p>Entrevistas, inventário e análise de riscos para entender objetivos e restrições.</p>
+          </div>
+          <div class="step">
+            <h3>Desenho</h3>
+            <p>Arquitetura alvo, roadmap e custos estimados (CAPEX/OPEX) com alternativas.</p>
+          </div>
+          <div class="step">
+            <h3>Implantação</h3>
+            <p>Execução guiada, transferência de conhecimento e documentação.</p>
+          </div>
+          <div class="step">
+            <h3>Operação</h3>
+            <p>Monitoramento, suporte e melhoria contínua conforme SLAs definidos.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="planos" class="section">
+      <div class="container">
+        <h2>Planos</h2>
+        <div class="pricing">
+          <div class="price-card">
+            <div class="pill">Para começar</div>
+            <h3>Essencial</h3>
+            <p class="price">R$ 0 — diagnóstico</p>
+            <ul class="clean">
+              <li>• Reunião de entendimento (30–45 min)</li>
+              <li>• Checklist de maturidade</li>
+              <li>• Direcionamentos iniciais</li>
+            </ul>
+          </div>
+          <div class="price-card" style="outline: 2px solid transparent;">
+            <div class="pill">Mais contratado</div>
+            <h3>Projeto</h3>
+            <p class="price">Sob proposta</p>
+            <ul class="clean">
+              <li>• Arquitetura e roadmap</li>
+              <li>• Estimativa de custos (CAPEX/OPEX)</li>
+              <li>• Plano de implantação e treinamento</li>
+            </ul>
+          </div>
+          <div class="price-card">
+            <div class="pill">Escala</div>
+            <h3>Continuado</h3>
+            <p class="price">Mensal</p>
+            <ul class="clean">
+              <li>• SLA de suporte e governança</li>
+              <li>• Monitoramento e relatórios</li>
+              <li>• Revisões trimestrais</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sobre" class="section">
+      <div class="container about">
+        <div>
+          <h2>Sobre a NextLevel IT</h2>
+          <p>Ajudamos empresas a destravar crescimento com tecnologia. Unimos estratégia, engenharia e pessoas para entregar resultados mensuráveis e sustentáveis.</p>
+          <div class="box">
+            <p><strong>Especialidades:</strong> infraestrutura, virtualização, cloud, redes, segurança, colaboração e capacitação.</p>
+            <p><strong>Setores:</strong> saúde, manufatura, varejo, serviços e educação.</p>
+          </div>
+        </div>
+        <div class="box">
+          <h3>Por que nos escolher?</h3>
+          <ul class="clean">
+            <li>• Foco em TCO e ROI desde o dia 1</li>
+            <li>• Arquiteturas simples, seguras e escaláveis</li>
+            <li>• Documentação clara e transferência de conhecimento</li>
+            <li>• Linguagem direta, sem jargões desnecessários</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato" class="section">
+      <div class="container contact">
+        <div>
+          <h2>Vamos conversar</h2>
+          <p>Envie uma mensagem e retornamos em até 1 dia útil.</p>
+          <form onsubmit="event.preventDefault(); alert('Obrigado! Entraremos em contato.');">
+            <label>
+              <span>Seu nome</span>
+              <input required name="nome" placeholder="Seu nome" />
+            </label>
+            <label>
+              <span>E-mail</span>
+              <input required type="email" name="email" placeholder="voce@empresa.com" />
+            </label>
+            <label>
+              <span>Mensagem</span>
+              <textarea required name="mensagem" placeholder="Conte resumidamente sua necessidade"></textarea>
+            </label>
+            <button type="submit">Enviar</button>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Outros canais</h3>
+          <p>E-mail: <a href="mailto:Administrativo@nextlevelit.com.br">Administrativo@nextlevelit.com.br</a></p>
+          <p>WhatsApp: <a href="https://wa.me/5514988251343" target="_blank" rel="noopener">(14) 98825-1343</a></p>
+          <p>Endereço: Av. José Ítalo Bacchi, s/n - Jardim Aeroporto, Botucatu - SP</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© <span id="y"></span> NextLevel IT. Todos os direitos reservados.</p>
+      <p style="font-size:.9rem">Código de verificação incluído (meta e corpo): <code>21914844</code>.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Atualiza ano automaticamente
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    // Menu mobile acessível
+    const btn = document.getElementById('menuBtn');
+    const menu = document.getElementById('mobileMenu');
+    btn?.addEventListener('click', () => {
+      const open = menu.hasAttribute('hidden') ? false : true;
+      if (open) { menu.setAttribute('hidden', ''); btn.setAttribute('aria-expanded', 'false'); }
+      else { menu.removeAttribute('hidden'); btn.setAttribute('aria-expanded', 'true'); }
+    });
+  </script>
+</body>
+</html>
